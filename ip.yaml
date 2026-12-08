@@ -1,0 +1,59 @@
+name: virtio
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: virtio-xirang-bsv
+  display_name: VirtIO MMIO v2 transport
+  summary: QEMU and gem5 virtio,mmio v2 split-virtqueue transport controller.
+  category: peripheral
+  subcategories:
+  - virtio
+  ip_family: virtio
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 12
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  devType:
+    type: int
+    default: 2
+    range: [1, 4]
+features: {}
+test:
+  unused:
+  - queue_notify_q
+  - driver_features
+  - driver_features_sel_sel
+  - interrupt_ack
+  - interrupt_ack_wr
+  - queue_desc_hi
+  - queue_desc_lo
+  - queue_device_hi
+  - queue_device_lo
+  - queue_driver_hi
+  - queue_driver_lo
+  - queue_notify_q_wr
+  - status_in
+  - status_wr
+emit:
+- kind: bsv
+  package: Virtio
+  module: mkVirtio
+  config_type: VirtioCfg
+  interface: VirtioIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

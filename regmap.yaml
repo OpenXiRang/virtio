@@ -1,0 +1,109 @@
+ip: virtio
+contract: { aw: 12, dw: 32 }
+base: 0x10014000
+size: 0x1000
+regs:
+  - name: magic
+    offset: 0x000
+    desc: VirtIO magic value 0x74726976
+    fields: [{ name: val, width: 32, sw: r, hw: w }]
+  - name: vio_version
+    offset: 0x004
+    desc: VirtIO MMIO version (2)
+    fields: [{ name: val, width: 32, sw: r, hw: w }]
+  - name: device_id
+    offset: 0x008
+    desc: VirtIO subsystem device ID
+    fields: [{ name: val, width: 32, sw: r, hw: w }]
+  - name: vendor_id
+    offset: 0x00C
+    desc: VirtIO subsystem vendor ID
+    fields: [{ name: val, width: 32, sw: r, hw: w }]
+  - name: device_features
+    offset: 0x010
+    desc: device feature flags selected by device_features_sel
+    fields: [{ name: val, width: 32, sw: r, hw: w }]
+  - name: device_features_sel
+    offset: 0x014
+    desc: device features word selector
+    fields: [{ name: sel, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: driver_features
+    offset: 0x020
+    desc: negotiated driver feature flags
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: driver_features_sel
+    offset: 0x024
+    desc: driver features word selector
+    fields: [{ name: sel, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: queue_sel
+    offset: 0x030
+    desc: virtual queue index
+    fields: [{ name: idx, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: queue_num_max
+    offset: 0x034
+    desc: maximum queue size supported
+    fields: [{ name: val, width: 32, sw: r, hw: w }]
+  - name: queue_num
+    offset: 0x038
+    desc: active queue size
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: queue_ready
+    offset: 0x044
+    desc: queue ready bit
+    fields: [{ name: en, bits: "0:0", sw: rw, hw: rw, reset: 0 }]
+  - name: queue_notify
+    offset: 0x050
+    desc: queue notify doorbell
+    fields: [{ name: q, width: 32, sw: w, hw: r, swmod: true, reset: 0 }]
+  - name: interrupt_status
+    offset: 0x060
+    desc: interrupt status bits (bit0 used_ring, bit1 config_change)
+    fields: [{ name: val, width: 32, sw: r, hw: w }]
+  - name: interrupt_ack
+    offset: 0x064
+    desc: write 1 to clear interrupt_status bits
+    fields: [{ name: val, width: 32, sw: w, hw: r, swmod: true, reset: 0 }]
+  - name: status
+    offset: 0x070
+    desc: VirtIO device status handshake (0 resets)
+    fields: [{ name: val, width: 32, sw: rw, hw: rw, swmod: true, reset: 0 }]
+  - name: queue_desc_lo
+    offset: 0x080
+    desc: descriptor area low 32 bits
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: queue_desc_hi
+    offset: 0x084
+    desc: descriptor area high 32 bits
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: queue_driver_lo
+    offset: 0x090
+    desc: driver area low 32 bits
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: queue_driver_hi
+    offset: 0x094
+    desc: driver area high 32 bits
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: queue_device_lo
+    offset: 0x0A0
+    desc: device area low 32 bits
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: queue_device_hi
+    offset: 0x0A4
+    desc: device area high 32 bits
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: config_gen
+    offset: 0x0FC
+    desc: configuration atomicity generation counter
+    fields: [{ name: val, width: 32, sw: r, hw: w }]
+  - name: arch_id
+    offset: 0xFF4
+    desc: architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, reset: 0 }]
+  - name: cap
+    offset: 0xFF8
+    desc: hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, reset: 0 }]
+  - name: version
+    offset: 0xFFC
+    desc: IP revision identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, reset: 0 }]
