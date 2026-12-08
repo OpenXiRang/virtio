@@ -6,7 +6,7 @@ lang: bsv
 identity:
   slug: virtio-xirang-bsv
   display_name: VirtIO MMIO v2 transport
-  summary: QEMU and gem5 virtio,mmio v2 split-virtqueue transport controller.
+  summary: QEMU and gem5 virtio,mmio v2 split-virtqueue transport controller with optional RegManager DMA.
   category: peripheral
   subcategories:
   - virtio
@@ -27,8 +27,14 @@ params:
   devType:
     type: int
     default: 2
-    range: [1, 4]
-features: {}
+    range:
+    - 1
+    - 4
+features:
+  dma:
+    type: bool
+    default: false
+    desc: Enable RegManager Split-Virtqueue descriptor/avail/used ring DMA
 test:
   unused:
   - queue_notify_q
@@ -37,14 +43,16 @@ test:
   - interrupt_ack
   - interrupt_ack_wr
   - queue_desc_hi
-  - queue_desc_lo
-  - queue_device_hi
-  - queue_device_lo
   - queue_driver_hi
-  - queue_driver_lo
+  - queue_device_hi
   - queue_notify_q_wr
   - status_in
   - status_wr
+  extra:
+  - devType: 2
+    dma: true
+  - devType: 4
+    dma: true
 emit:
 - kind: bsv
   package: Virtio
@@ -52,6 +60,14 @@ emit:
   config_type: VirtioCfg
   interface: VirtioIfc
   ctrl: regs
+  pins:
+  - name: dma
+    type: RegManager
+    targs:
+    - 32
+    - 32
+    when:
+      dma: true
 - kind: verilog-flat
   bus: apb4
 deps:
